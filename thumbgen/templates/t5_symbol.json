@@ -1,21 +1,202 @@
 {
  "name": "⑤ シンボル参加型",
  "notes": "金の縁取り＋暗い画面の中央に縁起物（白蛇・金龍・招き猫・布袋など）。上に「※この○○と目が合ったら」、下に太い金/赤文字の約束。同じチャンネル内比較で他の型の1.48倍（2026-12-01, n=25）",
- "slots": {"call": "上の呼びかけ（※この○○と目が合ったら。○○は{gold:…}で強調）", "main": "下の約束（1行10字以内、強調は{red:…}）", "background": "縁起物の画像（中央に被写体、暗めの背景）"},
- "size": [1280, 720],
+ "slots": {
+  "call": "上の呼びかけ（※この○○と目が合ったら。○○は{gold:…}で強調）",
+  "main": "下の約束（1行10字以内、強調は{red:…}）",
+  "background": "縁起物の画像（中央に被写体、暗めの背景）"
+ },
+ "size": [
+  1280,
+  720
+ ],
  "base_color": "#000000",
  "styles": {
-  "call": {"font": "sans", "fill": "#ffffff", "strokes": [[8, "#000000"]]},
-  "gold": {"fill": ["#fff6c8", "#f4c53e", "#c98a10"], "strokes": [[8, "#000000"]]},
-  "main": {"font": "sans", "fill": ["#fffbe6", "#ffe35a", "#e09a00"], "strokes": [[10, "#5a0d00"], [18, "#000000"]], "shadow": {"offset": [0, 8], "blur": 10, "color": "#000000d0"}},
-  "red": {"fill": ["#ff7a6a", "#e8140c", "#a00000"], "strokes": [[10, "#ffffff"], [18, "#000000"]]}
+  "call": {
+   "font": "serif",
+   "fill": "#fbf3e0",
+   "strokes": [
+    [
+     4,
+     "#2a1600"
+    ],
+    [
+     8,
+     "#000000"
+    ]
+   ],
+   "shadow": {
+    "offset": [
+     0,
+     4
+    ],
+    "blur": 6,
+    "color": "#000000c0"
+   }
+  },
+  "gold": {
+   "fill": [
+    "#fff6d6",
+    "#f4cf6a",
+    "#b9832a"
+   ],
+   "strokes": [
+    [
+     4,
+     "#2a1600"
+    ],
+    [
+     8,
+     "#000000"
+    ]
+   ],
+   "bevel": {
+    "depth": 3,
+    "soften": 1,
+    "hi_op": 0.7,
+    "lo_op": 0.4
+   }
+  },
+  "main": {
+   "font": "serif",
+   "fill": [
+    "#fff6d6",
+    "#f4cf6a",
+    "#b9832a",
+    "#f7dc8c",
+    "#8f5c12"
+   ],
+   "texture": "brushed",
+   "bevel": {
+    "depth": 7,
+    "soften": 2,
+    "altitude": 30,
+    "hi_op": 0.95,
+    "lo_op": 0.75,
+    "shadow": "#4a2800"
+   },
+   "strokes": [
+    [
+     4,
+     "#4a2c05"
+    ],
+    [
+     10,
+     [
+      "#fff4c8",
+      "#e2b14a",
+      "#8a5a10"
+     ]
+    ],
+    [
+     14,
+     "#160b00"
+    ]
+   ],
+   "stroke_bevel": {
+    "depth": 3
+   },
+   "shadow": {
+    "offset": [
+     0,
+     10
+    ],
+    "blur": 12,
+    "color": "#000000d0"
+   }
+  },
+  "red": {
+   "fill": [
+    "#ff8a78",
+    "#e0201a",
+    "#8f0000"
+   ],
+   "texture": "brushed",
+   "bevel": {
+    "depth": 7,
+    "soften": 2,
+    "altitude": 30,
+    "hi_op": 0.8,
+    "lo_op": 0.7,
+    "shadow": "#3a0000"
+   },
+   "strokes": [
+    [
+     4,
+     "#3a0000"
+    ],
+    [
+     10,
+     [
+      "#fff4c8",
+      "#e2b14a",
+      "#8a5a10"
+     ]
+    ],
+    [
+     14,
+     "#160b00"
+    ]
+   ],
+   "stroke_bevel": {
+    "depth": 3
+   }
+  }
  },
  "layers": [
-  {"type": "background", "brightness": 0.9},
-  {"type": "vignette", "strength": 0.75},
-  {"type": "rect", "box": [0, 0, 1280, 720], "fill": "#00000000", "border": [14, "#d9a93a"]},
-  {"type": "rect", "box": [22, 22, 1258, 698], "fill": "#00000000", "border": [3, "#fff0b0"]},
-  {"type": "text", "lines": "call", "style": "call", "size": 62, "x": 640, "y": 34, "max_width": 1180},
-  {"type": "text", "lines": "main", "style": "main", "size": 118, "x": 640, "y": 520, "max_width": 1180}
+  {
+   "type": "background",
+   "brightness": 0.9
+  },
+  {
+   "type": "vignette",
+   "strength": 0.75
+  },
+  {
+   "type": "rect",
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "fill": "#00000000",
+   "border": [
+    14,
+    "#d9a93a"
+   ]
+  },
+  {
+   "type": "rect",
+   "box": [
+    22,
+    22,
+    1258,
+    698
+   ],
+   "fill": "#00000000",
+   "border": [
+    3,
+    "#fff0b0"
+   ]
+  },
+  {
+   "type": "text",
+   "lines": "call",
+   "style": "call",
+   "size": 62,
+   "x": 640,
+   "y": 34,
+   "max_width": 1180
+  },
+  {
+   "type": "text",
+   "lines": "main",
+   "style": "main",
+   "size": 120,
+   "x": 640,
+   "y": 480,
+   "max_width": 1180
+  }
  ]
 }
