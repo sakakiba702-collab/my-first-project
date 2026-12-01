@@ -1,0 +1,452 @@
+{
+ "n": 411,
+ "n_within": 240,
+ "features": [
+  {
+   "key": "text_area",
+   "label": "文字の面積",
+   "spearman_all": 0.012,
+   "spearman_within": 0.09,
+   "bins": [
+    {
+     "bin": "低",
+     "n": 139,
+     "median_vpd": 239.0,
+     "range": [
+      0.0,
+      0.047
+     ]
+    },
+    {
+     "bin": "中",
+     "n": 136,
+     "median_vpd": 195.0,
+     "range": [
+      0.048,
+      0.141
+     ]
+    },
+    {
+     "bin": "高",
+     "n": 136,
+     "median_vpd": 295.0,
+     "range": [
+      0.142,
+      0.727
+     ]
+    }
+   ]
+  },
+  {
+   "key": "contrast",
+   "label": "コントラスト",
+   "spearman_all": 0.028,
+   "spearman_within": 0.063,
+   "bins": [
+    {
+     "bin": "低",
+     "n": 137,
+     "median_vpd": 249.0,
+     "range": [
+      0.083,
+      0.25
+     ]
+    },
+    {
+     "bin": "中",
+     "n": 139,
+     "median_vpd": 262.0,
+     "range": [
+      0.251,
+      0.295
+     ]
+    },
+    {
+     "bin": "高",
+     "n": 135,
+     "median_vpd": 195.0,
+     "range": [
+      0.296,
+      0.416
+     ]
+    }
+   ]
+  },
+  {
+   "key": "blue",
+   "label": "青の割合",
+   "spearman_all": -0.068,
+   "spearman_within": -0.063,
+   "bins": [
+    {
+     "bin": "低",
+     "n": 156,
+     "median_vpd": 238.0,
+     "range": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "bin": "中",
+     "n": 118,
+     "median_vpd": 310.0,
+     "range": [
+      0.001,
+      0.044
+     ]
+    },
+    {
+     "bin": "高",
+     "n": 137,
+     "median_vpd": 195.0,
+     "range": [
+      0.045,
+      0.745
+     ]
+    }
+   ]
+  },
+  {
+   "key": "faces",
+   "label": "顔の数",
+   "spearman_all": 0.084,
+   "spearman_within": 0.058,
+   "bins": [
+    {
+     "bin": "顔なし",
+     "n": 327,
+     "median_vpd": 222.0,
+     "range": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "bin": "顔あり",
+     "n": 84,
+     "median_vpd": 346.0,
+     "range": [
+      1.0,
+      2.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "gold",
+   "label": "金・黄色の割合",
+   "spearman_all": 0.067,
+   "spearman_within": -0.056,
+   "bins": [
+    {
+     "bin": "低",
+     "n": 138,
+     "median_vpd": 216.0,
+     "range": [
+      0.0,
+      0.011
+     ]
+    },
+    {
+     "bin": "中",
+     "n": 140,
+     "median_vpd": 186.0,
+     "range": [
+      0.012,
+      0.083
+     ]
+    },
+    {
+     "bin": "高",
+     "n": 133,
+     "median_vpd": 300.0,
+     "range": [
+      0.084,
+      0.601
+     ]
+    }
+   ]
+  },
+  {
+   "key": "green",
+   "label": "緑の割合",
+   "spearman_all": 0.05,
+   "spearman_within": 0.034,
+   "bins": [
+    {
+     "bin": "低",
+     "n": 229,
+     "median_vpd": 222.0,
+     "range": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "bin": "中",
+     "n": 60,
+     "median_vpd": 216.0,
+     "range": [
+      0.001,
+      0.001
+     ]
+    },
+    {
+     "bin": "高",
+     "n": 122,
+     "median_vpd": 351.0,
+     "range": [
+      0.002,
+      0.522
+     ]
+    }
+   ]
+  },
+  {
+   "key": "ocr_chars",
+   "label": "読み取れた文字数",
+   "spearman_all": -0.107,
+   "spearman_within": 0.033,
+   "bins": [
+    {
+     "bin": "低",
+     "n": 137,
+     "median_vpd": 299.0,
+     "range": [
+      0.0,
+      7.0
+     ]
+    },
+    {
+     "bin": "中",
+     "n": 148,
+     "median_vpd": 261.0,
+     "range": [
+      8.0,
+      15.0
+     ]
+    },
+    {
+     "bin": "高",
+     "n": 126,
+     "median_vpd": 133.0,
+     "range": [
+      16.0,
+      64.0
+     ]
+    }
+   ]
+  },
+  {
+   "key": "dark",
+   "label": "暗部の割合",
+   "spearman_all": 0.077,
+   "spearman_within": 0.03,
+   "bins": [
+    {
+     "bin": "低",
+     "n": 137,
+     "median_vpd": 122.0,
+     "range": [
+      0.0,
+      0.115
+     ]
+    },
+    {
+     "bin": "中",
+     "n": 137,
+     "median_vpd": 277.0,
+     "range": [
+      0.116,
+      0.288
+     ]
+    },
+    {
+     "bin": "高",
+     "n": 137,
+     "median_vpd": 295.0,
+     "range": [
+      0.29,
+      0.889
+     ]
+    }
+   ]
+  },
+  {
+   "key": "saturation",
+   "label": "彩度",
+   "spearman_all": -0.022,
+   "spearman_within": 0.028,
+   "bins": [
+    {
+     "bin": "低",
+     "n": 137,
+     "median_vpd": 315.0,
+     "range": [
+      0.0,
+      0.434
+     ]
+    },
+    {
+     "bin": "中",
+     "n": 137,
+     "median_vpd": 162.0,
+     "range": [
+      0.44,
+      0.585
+     ]
+    },
+    {
+     "bin": "高",
+     "n": 137,
+     "median_vpd": 281.0,
+     "range": [
+      0.587,
+      0.894
+     ]
+    }
+   ]
+  },
+  {
+   "key": "pink_purple",
+   "label": "ピンク・紫の割合",
+   "spearman_all": -0.13,
+   "spearman_within": 0.028,
+   "bins": [
+    {
+     "bin": "低",
+     "n": 193,
+     "median_vpd": 349.0,
+     "range": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "bin": "中",
+     "n": 83,
+     "median_vpd": 195.0,
+     "range": [
+      0.001,
+      0.003
+     ]
+    },
+    {
+     "bin": "高",
+     "n": 135,
+     "median_vpd": 156.0,
+     "range": [
+      0.004,
+      0.484
+     ]
+    }
+   ]
+  },
+  {
+   "key": "brightness",
+   "label": "明るさ",
+   "spearman_all": -0.052,
+   "spearman_within": 0.02,
+   "bins": [
+    {
+     "bin": "低",
+     "n": 137,
+     "median_vpd": 314.0,
+     "range": [
+      0.082,
+      0.413
+     ]
+    },
+    {
+     "bin": "中",
+     "n": 140,
+     "median_vpd": 151.0,
+     "range": [
+      0.414,
+      0.579
+     ]
+    },
+    {
+     "bin": "高",
+     "n": 134,
+     "median_vpd": 232.0,
+     "range": [
+      0.58,
+      0.927
+     ]
+    }
+   ]
+  },
+  {
+   "key": "red",
+   "label": "赤の割合",
+   "spearman_all": -0.055,
+   "spearman_within": 0.01,
+   "bins": [
+    {
+     "bin": "低",
+     "n": 150,
+     "median_vpd": 414.0,
+     "range": [
+      0.0,
+      0.003
+     ]
+    },
+    {
+     "bin": "中",
+     "n": 125,
+     "median_vpd": 208.0,
+     "range": [
+      0.004,
+      0.065
+     ]
+    },
+    {
+     "bin": "高",
+     "n": 136,
+     "median_vpd": 171.0,
+     "range": [
+      0.066,
+      0.527
+     ]
+    }
+   ]
+  },
+  {
+   "key": "white",
+   "label": "白の割合",
+   "spearman_all": 0.127,
+   "spearman_within": -0.008,
+   "bins": [
+    {
+     "bin": "低",
+     "n": 137,
+     "median_vpd": 191.0,
+     "range": [
+      0.0,
+      0.026
+     ]
+    },
+    {
+     "bin": "中",
+     "n": 137,
+     "median_vpd": 222.0,
+     "range": [
+      0.027,
+      0.078
+     ]
+    },
+    {
+     "bin": "高",
+     "n": 137,
+     "median_vpd": 349.0,
+     "range": [
+      0.08,
+      0.79
+     ]
+    }
+   ]
+  }
+ ]
+}
