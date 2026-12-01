@@ -5,7 +5,7 @@
 | 項目 | 内容 |
 |---|---|
 | チャンネル名 | 金鈴 - 開運ヒーリング - |
-| ハンドル | @kinrei（取得できなければ @kinrei-healing） |
+| ハンドル | @kinrei-healing |
 | キャッチコピー | 聴くだけで、幸せが巡る音を。 |
 | アイコン | thumbgen/brand/icon_800.png |
 | ヘッダー | thumbgen/brand/banner_2560x1440.jpg |
@@ -44,7 +44,7 @@
 縁起の良い日に合わせて、新しい音をお届けしています。
 チャンネル登録とベルマーク（すべて）で、福の日を見逃さずに受け取れます。
 ▼ チャンネル登録はこちら
-https://www.youtube.com/@kinrei?sub_confirmation=1
+https://www.youtube.com/@kinrei-healing?sub_confirmation=1
 
 あなたとあなたの大切な人に、たくさんの幸せが巡りますように。
 ```

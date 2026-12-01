@@ -9,6 +9,7 @@ from PIL import Image, ImageDraw, ImageFilter
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from render import bevel_layer, brushed, cover, draw_text_layer, rgba, vgradient  # noqa: E402
 
+BRIGHTNESS = 1.45
 GOLD = ["#fff6d6", "#f4cf6a", "#b9832a", "#f7dc8c", "#8f5c12"]
 STYLES = {
     "gold": {"font": "serif", "fill": GOLD, "texture": "brushed",
@@ -75,15 +76,26 @@ def banner(out, bg_path, TX=1280, bell_patch=None):
     W, H = 2560, 1440
     c = Image.new("RGBA", (W, H), (0, 0, 0, 255))
     if bg_path:
-        c.alpha_composite(cover(Image.open(bg_path).convert("RGBA"), W, H))
+        bg = cover(Image.open(bg_path).convert("RGB"), W, H)
+        from PIL import ImageEnhance
+        bg = ImageEnhance.Brightness(bg).enhance(BRIGHTNESS)
+        bg = ImageEnhance.Color(bg).enhance(1.15)
+        c.alpha_composite(bg.convert("RGBA"))
+    # 文字と鈴の後ろに、暖かい紫と金の光を置いて全体を明るく見せる
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    gd.ellipse((TX - 650, 460, TX + 650, 980), fill=(170, 90, 200, 110))
+    gd.ellipse((1500, 430, 2120, 990), fill=(255, 190, 90, 90))
+    c.alpha_composite(glow.filter(ImageFilter.GaussianBlur(140)))
     if bell_patch:  # 鈴をスマホの表示範囲（x 507-2053, y 508-931）の右側に収める
         p = Image.open(bell_patch).convert("RGBA")
+        from PIL import ImageEnhance
+        a = p.getchannel("A")
+        p = ImageEnhance.Brightness(p.convert("RGB")).enhance(BRIGHTNESS * 0.9).convert("RGBA")
+        p.putalpha(a)
         h = 440
         p = p.resize((int(p.width * h / p.height), h), Image.LANCZOS)
         c.alpha_composite(p, (2040 - p.width, 500))
-    shade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(shade).rectangle((0, 500, W, 940), fill=(0, 0, 0, 90))
-    c.alpha_composite(shade.filter(ImageFilter.GaussianBlur(60)))
     # すべての端末で見える範囲は中央 1546x423（x 507-2053, y 508-931）
     draw_text_layer(c, {"lines": ["金鈴"], "style": "gold", "size": 180, "x": TX, "y": 488, "max_width": 1400}, STYLES, {})
     draw_text_layer(c, {"lines": ["― 開運ヒーリング ―"], "style": "gold_small", "size": 62, "x": TX, "y": 752, "max_width": 1400}, STYLES, {})
