@@ -8,6 +8,9 @@ import concurrent.futures as cf
 import numpy as np
 import cv2
 
+cv2.setNumThreads(1)
+os.environ.setdefault("OMP_THREAD_LIMIT", "1")
+
 FACE = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
 JP = re.compile(r"[぀-ヿ一-鿿0-9０-９]")
 
@@ -82,8 +85,13 @@ def main():
     meta = json.load(open(os.path.join(data_dir, "meta.json")))
     fetched = dt.datetime.strptime(meta["fetchedAt"][:16], "%Y-%m-%d %H:%M") - dt.timedelta(hours=9)
     paths = [os.path.join(thumb_dir, v["videoId"] + ".jpg") for v in videos]
-    with cf.ProcessPoolExecutor(8) as ex:
-        feats = list(ex.map(features, paths, chunksize=8))
+    feats = [None] * len(paths)
+    with cf.ThreadPoolExecutor(4) as ex:  # 重い処理は tesseract の子プロセス側なのでスレッドで十分
+        futs = {ex.submit(features, p): i for i, p in enumerate(paths)}
+        for n, fu in enumerate(cf.as_completed(futs), 1):
+            feats[futs[fu]] = fu.result()
+            if n % 50 == 0:
+                print(f"{n}/{len(paths)}", flush=True)
     rows = []
     for v, f in zip(videos, feats):
         if not f:
