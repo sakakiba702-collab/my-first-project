@@ -1,0 +1,518 @@
+{
+ "all": {
+  "n": 411,
+  "layout": {
+   "かけ流し型（幻想風景＋小さな指示＋中央の約束）": {
+    "n": 56,
+    "channels": 16,
+    "median_vpd": 108,
+    "within_x": 1.03,
+    "n_within": 45
+   },
+   "縦長パネル／縦動画": {
+    "n": 78,
+    "channels": 36,
+    "median_vpd": 575,
+    "within_x": 1.0,
+    "n_within": 44
+   },
+   "期限警告型": {
+    "n": 1,
+    "channels": 1,
+    "median_vpd": 582,
+    "within_x": null,
+    "n_within": 0
+   },
+   "シンボル参加型（○○と目が合ったら）": {
+    "n": 27,
+    "channels": 4,
+    "median_vpd": 190,
+    "within_x": 1.48,
+    "n_within": 25
+   },
+   "人物＋文字": {
+    "n": 46,
+    "channels": 32,
+    "median_vpd": 1033,
+    "within_x": 1.0,
+    "n_within": 15
+   },
+   "写真＋大文字": {
+    "n": 72,
+    "channels": 27,
+    "median_vpd": 278,
+    "within_x": 0.87,
+    "n_within": 53
+   },
+   "落ち着いたBGM型": {
+    "n": 61,
+    "channels": 36,
+    "median_vpd": 140,
+    "within_x": 1.0,
+    "n_within": 26
+   },
+   "イラスト＋文字": {
+    "n": 17,
+    "channels": 13,
+    "median_vpd": 437,
+    "within_x": 0.85,
+    "n_within": 5
+   },
+   "神仏＋文字": {
+    "n": 24,
+    "channels": 17,
+    "median_vpd": 39,
+    "within_x": 0.75,
+    "n_within": 12
+   },
+   "単色地のベタ文字煽り": {
+    "n": 26,
+    "channels": 13,
+    "median_vpd": 298,
+    "within_x": 1.02,
+    "n_within": 15
+   },
+   "その他": {
+    "n": 3,
+    "channels": 3,
+    "median_vpd": 57,
+    "within_x": null,
+    "n_within": 0
+   }
+  },
+  "flag": {
+   "日付・期限": {
+    "あり": {
+     "n": 73,
+     "channels": 52,
+     "median_vpd": 479,
+     "within_x": 0.99,
+     "n_within": 31
+    },
+    "なし": {
+     "n": 338,
+     "channels": 142,
+     "median_vpd": 195,
+     "within_x": 1.0,
+     "n_within": 209
+    }
+   },
+   "視聴指示（見て・再生して）": {
+    "あり": {
+     "n": 65,
+     "channels": 39,
+     "median_vpd": 375,
+     "within_x": 0.99,
+     "n_within": 41
+    },
+    "なし": {
+     "n": 346,
+     "channels": 165,
+     "median_vpd": 227,
+     "within_x": 1.0,
+     "n_within": 199
+    }
+   },
+   "お金・宝くじ": {
+    "あり": {
+     "n": 117,
+     "channels": 69,
+     "median_vpd": 179,
+     "within_x": 0.92,
+     "n_within": 54
+    },
+    "なし": {
+     "n": 294,
+     "channels": 130,
+     "median_vpd": 281,
+     "within_x": 1.02,
+     "n_within": 186
+    }
+   },
+   "〜だけで": {
+    "あり": {
+     "n": 38,
+     "channels": 27,
+     "median_vpd": 158,
+     "within_x": 1.03,
+     "n_within": 17
+    },
+    "なし": {
+     "n": 373,
+     "channels": 167,
+     "median_vpd": 247,
+     "within_x": 1.0,
+     "n_within": 223
+    }
+   },
+   "睡眠・癒し・浄化": {
+    "あり": {
+     "n": 48,
+     "channels": 29,
+     "median_vpd": 247,
+     "within_x": 0.84,
+     "n_within": 23
+    },
+    "なし": {
+     "n": 363,
+     "channels": 157,
+     "median_vpd": 240,
+     "within_x": 1.02,
+     "n_within": 217
+    }
+   },
+   "神仏・龍神・縁起物": {
+    "あり": {
+     "n": 74,
+     "channels": 37,
+     "median_vpd": 243,
+     "within_x": 1.15,
+     "n_within": 45
+    },
+    "なし": {
+     "n": 337,
+     "channels": 160,
+     "median_vpd": 237,
+     "within_x": 0.97,
+     "n_within": 195
+    }
+   },
+   "選ばれた人・限定": {
+    "あり": {
+     "n": 60,
+     "channels": 26,
+     "median_vpd": 260,
+     "within_x": 1.14,
+     "n_within": 48
+    },
+    "なし": {
+     "n": 351,
+     "channels": 172,
+     "median_vpd": 239,
+     "within_x": 0.97,
+     "n_within": 192
+    }
+   },
+   "数字": {
+    "あり": {
+     "n": 101,
+     "channels": 63,
+     "median_vpd": 279,
+     "within_x": 1.04,
+     "n_within": 48
+    },
+    "なし": {
+     "n": 310,
+     "channels": 136,
+     "median_vpd": 239,
+     "within_x": 0.99,
+     "n_within": 192
+    }
+   },
+   "煽り（実話・削除・緊急）": {
+    "あり": {
+     "n": 54,
+     "channels": 26,
+     "median_vpd": 492,
+     "within_x": 0.9,
+     "n_within": 36
+    },
+    "なし": {
+     "n": 357,
+     "channels": 166,
+     "median_vpd": 208,
+     "within_x": 1.02,
+     "n_within": 204
+    }
+   }
+  },
+  "text": {
+   "文字なし": {
+    "n": 6,
+    "channels": 4,
+    "median_vpd": 79,
+    "within_x": null,
+    "n_within": 4
+   },
+   "少（〜8字）": {
+    "n": 62,
+    "channels": 39,
+    "median_vpd": 211,
+    "within_x": 0.94,
+    "n_within": 34
+   },
+   "中（9〜20字）": {
+    "n": 268,
+    "channels": 119,
+    "median_vpd": 220,
+    "within_x": 1.02,
+    "n_within": 165
+   },
+   "多（21字〜）": {
+    "n": 75,
+    "channels": 43,
+    "median_vpd": 620,
+    "within_x": 0.99,
+    "n_within": 37
+   }
+  }
+ },
+ "long": {
+  "n": 308,
+  "layout": {
+   "かけ流し型（幻想風景＋小さな指示＋中央の約束）": {
+    "n": 56,
+    "channels": 16,
+    "median_vpd": 108,
+    "within_x": 1.02,
+    "n_within": 45
+   },
+   "縦長パネル／縦動画": {
+    "n": 1,
+    "channels": 1,
+    "median_vpd": 50,
+    "within_x": null,
+    "n_within": 0
+   },
+   "期限警告型": {
+    "n": 1,
+    "channels": 1,
+    "median_vpd": 582,
+    "within_x": null,
+    "n_within": 0
+   },
+   "シンボル参加型（○○と目が合ったら）": {
+    "n": 26,
+    "channels": 3,
+    "median_vpd": 193,
+    "within_x": 1.48,
+    "n_within": 25
+   },
+   "人物＋文字": {
+    "n": 43,
+    "channels": 29,
+    "median_vpd": 1141,
+    "within_x": 1.0,
+    "n_within": 15
+   },
+   "写真＋大文字": {
+    "n": 61,
+    "channels": 23,
+    "median_vpd": 119,
+    "within_x": 0.86,
+    "n_within": 44
+   },
+   "落ち着いたBGM型": {
+    "n": 57,
+    "channels": 34,
+    "median_vpd": 122,
+    "within_x": 1.0,
+    "n_within": 26
+   },
+   "イラスト＋文字": {
+    "n": 15,
+    "channels": 12,
+    "median_vpd": 462,
+    "within_x": null,
+    "n_within": 4
+   },
+   "神仏＋文字": {
+    "n": 22,
+    "channels": 15,
+    "median_vpd": 39,
+    "within_x": 0.75,
+    "n_within": 12
+   },
+   "単色地のベタ文字煽り": {
+    "n": 25,
+    "channels": 12,
+    "median_vpd": 314,
+    "within_x": 1.02,
+    "n_within": 15
+   },
+   "その他": {
+    "n": 1,
+    "channels": 1,
+    "median_vpd": 51,
+    "within_x": null,
+    "n_within": 0
+   }
+  },
+  "flag": {
+   "日付・期限": {
+    "あり": {
+     "n": 58,
+     "channels": 42,
+     "median_vpd": 504,
+     "within_x": 0.99,
+     "n_within": 25
+    },
+    "なし": {
+     "n": 250,
+     "channels": 104,
+     "median_vpd": 149,
+     "within_x": 1.0,
+     "n_within": 161
+    }
+   },
+   "視聴指示（見て・再生して）": {
+    "あり": {
+     "n": 49,
+     "channels": 28,
+     "median_vpd": 325,
+     "within_x": 1.04,
+     "n_within": 33
+    },
+    "なし": {
+     "n": 259,
+     "channels": 124,
+     "median_vpd": 151,
+     "within_x": 0.99,
+     "n_within": 153
+    }
+   },
+   "お金・宝くじ": {
+    "あり": {
+     "n": 88,
+     "channels": 53,
+     "median_vpd": 134,
+     "within_x": 0.98,
+     "n_within": 42
+    },
+    "なし": {
+     "n": 220,
+     "channels": 94,
+     "median_vpd": 246,
+     "within_x": 1.01,
+     "n_within": 144
+    }
+   },
+   "〜だけで": {
+    "あり": {
+     "n": 34,
+     "channels": 23,
+     "median_vpd": 144,
+     "within_x": 1.04,
+     "n_within": 16
+    },
+    "なし": {
+     "n": 274,
+     "channels": 122,
+     "median_vpd": 182,
+     "within_x": 1.0,
+     "n_within": 170
+    }
+   },
+   "睡眠・癒し・浄化": {
+    "あり": {
+     "n": 44,
+     "channels": 26,
+     "median_vpd": 247,
+     "within_x": 0.84,
+     "n_within": 23
+    },
+    "なし": {
+     "n": 264,
+     "channels": 114,
+     "median_vpd": 174,
+     "within_x": 1.02,
+     "n_within": 163
+    }
+   },
+   "神仏・龍神・縁起物": {
+    "あり": {
+     "n": 55,
+     "channels": 24,
+     "median_vpd": 195,
+     "within_x": 1.18,
+     "n_within": 39
+    },
+    "なし": {
+     "n": 253,
+     "channels": 122,
+     "median_vpd": 168,
+     "within_x": 0.96,
+     "n_within": 147
+    }
+   },
+   "選ばれた人・限定": {
+    "あり": {
+     "n": 48,
+     "channels": 19,
+     "median_vpd": 200,
+     "within_x": 1.13,
+     "n_within": 40
+    },
+    "なし": {
+     "n": 260,
+     "channels": 128,
+     "median_vpd": 174,
+     "within_x": 0.97,
+     "n_within": 146
+    }
+   },
+   "数字": {
+    "あり": {
+     "n": 80,
+     "channels": 51,
+     "median_vpd": 199,
+     "within_x": 1.05,
+     "n_within": 40
+    },
+    "なし": {
+     "n": 228,
+     "channels": 100,
+     "median_vpd": 171,
+     "within_x": 0.99,
+     "n_within": 146
+    }
+   },
+   "煽り（実話・削除・緊急）": {
+    "あり": {
+     "n": 50,
+     "channels": 23,
+     "median_vpd": 422,
+     "within_x": 0.9,
+     "n_within": 34
+    },
+    "なし": {
+     "n": 258,
+     "channels": 121,
+     "median_vpd": 129,
+     "within_x": 1.02,
+     "n_within": 152
+    }
+   }
+  },
+  "text": {
+   "文字なし": {
+    "n": 3,
+    "channels": 3,
+    "median_vpd": 51,
+    "within_x": null,
+    "n_within": 1
+   },
+   "少（〜8字）": {
+    "n": 36,
+    "channels": 22,
+    "median_vpd": 147,
+    "within_x": 0.92,
+    "n_within": 21
+   },
+   "中（9〜20字）": {
+    "n": 210,
+    "channels": 92,
+    "median_vpd": 144,
+    "within_x": 1.01,
+    "n_within": 132
+   },
+   "多（21字〜）": {
+    "n": 59,
+    "channels": 34,
+    "median_vpd": 690,
+    "within_x": 1.02,
+    "n_within": 32
+   }
+  }
+ }
+}

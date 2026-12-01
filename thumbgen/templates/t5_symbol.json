@@ -1,0 +1,21 @@
+{
+ "name": "⑤ シンボル参加型",
+ "notes": "金の縁取り＋暗い画面の中央に縁起物（白蛇・金龍・招き猫・布袋など）。上に「※この○○と目が合ったら」、下に太い金/赤文字の約束。同じチャンネル内比較で他の型の1.48倍（2026-12-01, n=25）",
+ "slots": {"call": "上の呼びかけ（※この○○と目が合ったら。○○は{gold:…}で強調）", "main": "下の約束（1行10字以内、強調は{red:…}）", "background": "縁起物の画像（中央に被写体、暗めの背景）"},
+ "size": [1280, 720],
+ "base_color": "#000000",
+ "styles": {
+  "call": {"font": "sans", "fill": "#ffffff", "strokes": [[8, "#000000"]]},
+  "gold": {"fill": ["#fff6c8", "#f4c53e", "#c98a10"], "strokes": [[8, "#000000"]]},
+  "main": {"font": "sans", "fill": ["#fffbe6", "#ffe35a", "#e09a00"], "strokes": [[10, "#5a0d00"], [18, "#000000"]], "shadow": {"offset": [0, 8], "blur": 10, "color": "#000000d0"}},
+  "red": {"fill": ["#ff7a6a", "#e8140c", "#a00000"], "strokes": [[10, "#ffffff"], [18, "#000000"]]}
+ },
+ "layers": [
+  {"type": "background", "brightness": 0.9},
+  {"type": "vignette", "strength": 0.75},
+  {"type": "rect", "box": [0, 0, 1280, 720], "fill": "#00000000", "border": [14, "#d9a93a"]},
+  {"type": "rect", "box": [22, 22, 1258, 698], "fill": "#00000000", "border": [3, "#fff0b0"]},
+  {"type": "text", "lines": "call", "style": "call", "size": 62, "x": 640, "y": 34, "max_width": 1180},
+  {"type": "text", "lines": "main", "style": "main", "size": 118, "x": 640, "y": 520, "max_width": 1180}
+ ]
+}
