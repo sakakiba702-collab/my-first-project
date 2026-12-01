@@ -1,0 +1,144 @@
+{
+ "name": "① かけ流し型・金箔メタリック",
+ "notes": "季節の風景＋上に小さな指示文＋中央に巨大な月名/日付＋下に約束の一文。実績: 平均13.6万再生（Serene Healing, Stone Healing Garden）",
+ "slots": {
+  "sub": "上の指示文（15字以内）",
+  "main": "中央の月名・日付（2〜4字）",
+  "promise": "下の約束（12字以内）",
+  "background": "季節の風景画像"
+ },
+ "size": [
+  1280,
+  720
+ ],
+ "styles": {
+  "white": {
+   "font": "serif",
+   "fill": [
+    "#fffbe8",
+    "#f6d77a",
+    "#c9952b"
+   ],
+   "strokes": [
+    [
+     5,
+     "#3a2000"
+    ],
+    [
+     10,
+     "#f8e7a8"
+    ],
+    [
+     15,
+     "#2a1500"
+    ]
+   ],
+   "shadow": {
+    "offset": [
+     4,
+     6
+    ],
+    "blur": 6,
+    "color": "#000000c0"
+   }
+  },
+  "month": {
+   "font": "serif",
+   "fill": [
+    "#fffdf0",
+    "#ffe9a0",
+    "#e2a92e",
+    "#fff3c0",
+    "#b07812"
+   ],
+   "strokes": [
+    [
+     6,
+     "#5a3300"
+    ],
+    [
+     14,
+     "#fff4c8"
+    ],
+    [
+     24,
+     "#3a1f00"
+    ]
+   ],
+   "extrude": {
+    "depth": 10,
+    "color": [
+     "#8a5a10",
+     "#5a3800",
+     "#2a1800"
+    ]
+   },
+   "glow": {
+    "color": "#ffcc55",
+    "radius": 26,
+    "strength": 1.1,
+    "spread": 10
+   }
+  }
+ },
+ "layers": [
+  {
+   "type": "background",
+   "brightness": 0.92
+  },
+  {
+   "type": "vignette",
+   "strength": 0.55
+  },
+  {
+   "type": "text",
+   "lines": "sub",
+   "style": "white",
+   "size": 62,
+   "x": 640,
+   "y": 22,
+   "max_width": 1180
+  },
+  {
+   "type": "text",
+   "lines": "main",
+   "style": "month",
+   "size": 290,
+   "x": 640,
+   "y": 120,
+   "max_width": 1000
+  },
+  {
+   "type": "text",
+   "lines": "promise",
+   "style": "white",
+   "size": 96,
+   "x": 640,
+   "y": 545,
+   "max_width": 1200,
+   "override": {
+    "strokes": [
+     [
+      14,
+      "#2b1838"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "sparkles",
+   "box": [
+    300,
+    140,
+    980,
+    470
+   ],
+   "count": 10,
+   "size": [
+    10,
+    28
+   ],
+   "seed": 3
+  }
+ ]
+}

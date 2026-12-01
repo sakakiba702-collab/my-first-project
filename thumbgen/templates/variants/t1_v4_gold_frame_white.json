@@ -1,0 +1,130 @@
+{
+ "name": "① かけ流し型・白文字×金縁（高級ホテル風）",
+ "notes": "季節の風景＋上に小さな指示文＋中央に巨大な月名/日付＋下に約束の一文。実績: 平均13.6万再生（Serene Healing, Stone Healing Garden）",
+ "slots": {
+  "sub": "上の指示文（15字以内）",
+  "main": "中央の月名・日付（2〜4字）",
+  "promise": "下の約束（12字以内）",
+  "background": "季節の風景画像"
+ },
+ "size": [
+  1280,
+  720
+ ],
+ "styles": {
+  "white": {
+   "font": "serif",
+   "fill": "#ffffff",
+   "strokes": [
+    [
+     6,
+     [
+      "#fff3c0",
+      "#d9a93a",
+      "#8a5a10"
+     ]
+    ],
+    [
+     11,
+     "#1a0d00"
+    ]
+   ],
+   "shadow": {
+    "offset": [
+     0,
+     6
+    ],
+    "blur": 8,
+    "color": "#000000c0"
+   }
+  },
+  "month": {
+   "font": "serif",
+   "fill": [
+    "#ffffff",
+    "#fff8ea",
+    "#f2e2c4"
+   ],
+   "strokes": [
+    [
+     10,
+     [
+      "#fff6cc",
+      "#e8b84a",
+      "#9a6512"
+     ]
+    ],
+    [
+     20,
+     "#1a0d00"
+    ]
+   ],
+   "glow": {
+    "color": "#ffd77a",
+    "radius": 22,
+    "strength": 1.0,
+    "spread": 8
+   }
+  }
+ },
+ "layers": [
+  {
+   "type": "background",
+   "brightness": 0.92
+  },
+  {
+   "type": "vignette",
+   "strength": 0.55
+  },
+  {
+   "type": "text",
+   "lines": "sub",
+   "style": "white",
+   "size": 62,
+   "x": 640,
+   "y": 22,
+   "max_width": 1180
+  },
+  {
+   "type": "text",
+   "lines": "main",
+   "style": "month",
+   "size": 290,
+   "x": 640,
+   "y": 120,
+   "max_width": 1000
+  },
+  {
+   "type": "text",
+   "lines": "promise",
+   "style": "white",
+   "size": 96,
+   "x": 640,
+   "y": 545,
+   "max_width": 1200,
+   "override": {
+    "strokes": [
+     [
+      14,
+      "#2b1838"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "sparkles",
+   "box": [
+    300,
+    140,
+    980,
+    470
+   ],
+   "count": 10,
+   "size": [
+    10,
+    28
+   ],
+   "seed": 3
+  }
+ ]
+}

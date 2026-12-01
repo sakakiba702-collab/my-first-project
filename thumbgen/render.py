@@ -96,6 +96,13 @@ def draw_span(canvas, xy, s, fnt, st):
         m = text_mask((W, H), xy, s, fnt, maxw + g.get("spread", 4)).filter(ImageFilter.GaussianBlur(g.get("radius", 16)))
         m = m.point(lambda v: min(255, int(v * g.get("strength", 1.0))))
         canvas.alpha_composite(Image.composite(paint(g["color"], W, H), Image.new("RGBA", (W, H)), m))
+    if st.get("extrude"):  # 立体の厚み: 文字を斜め下に少しずつずらして重ねる
+        ex = st["extrude"]
+        dx, dy = ex.get("direction", [1, 1])
+        for i in range(ex.get("depth", 10), 0, -1):
+            m = text_mask((W, H), (x + dx * i, y + dy * i), s, fnt, maxw)
+            col = ex["color"] if not isinstance(ex["color"], list) else ex["color"][min(len(ex["color"]) - 1, i * len(ex["color"]) // (ex.get("depth", 10) + 1))]
+            canvas.alpha_composite(Image.composite(Image.new("RGBA", (W, H), rgba(col)), Image.new("RGBA", (W, H)), m))
     if st.get("shadow"):
         sh = st["shadow"]
         ox, oy = sh.get("offset", [6, 6])
@@ -230,6 +237,25 @@ def draw_ghost(canvas, L, content):
     canvas.alpha_composite(layer)
 
 
+def draw_sparkles(canvas, L):
+    """十字のきらめきを散らす。"""
+    import random
+    rnd = random.Random(L.get("seed", 7))
+    x0, y0, x1, y1 = L["box"]
+    layer = Image.new("RGBA", canvas.size)
+    d = ImageDraw.Draw(layer)
+    col = rgba(L.get("color", "#ffffff"))
+    for _ in range(L.get("count", 12)):
+        cx, cy = rnd.uniform(x0, x1), rnd.uniform(y0, y1)
+        r = rnd.uniform(*L.get("size", [8, 26]))
+        w = max(1, r / 7)
+        d.polygon([(cx, cy - r), (cx + w, cy - w), (cx + r, cy), (cx + w, cy + w), (cx, cy + r), (cx - w, cy + w), (cx - r, cy), (cx - w, cy - w)], fill=col)
+    glow = layer.filter(ImageFilter.GaussianBlur(6))
+    canvas.alpha_composite(glow)
+    canvas.alpha_composite(glow)
+    canvas.alpha_composite(layer)
+
+
 def render(template, content, bg_path=None):
     W, H = template.get("size", [1280, 720])
     canvas = Image.new("RGBA", (W, H), rgba(template.get("base_color", "#000000")))
@@ -259,6 +285,8 @@ def render(template, content, bg_path=None):
             if isinstance(L["lines"], str) and not content.get(L["lines"]):
                 continue
             draw_text_layer(canvas, L, styles, content)
+        elif t == "sparkles":
+            draw_sparkles(canvas, L)
         elif t == "vertical_text":
             draw_vertical_layer(canvas, L, styles, content)
     return canvas.convert("RGB")

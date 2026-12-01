@@ -1,0 +1,126 @@
+{
+ "name": "① かけ流し型・パール明朝（上品）",
+ "notes": "季節の風景＋上に小さな指示文＋中央に巨大な月名/日付＋下に約束の一文。実績: 平均13.6万再生（Serene Healing, Stone Healing Garden）",
+ "slots": {
+  "sub": "上の指示文（15字以内）",
+  "main": "中央の月名・日付（2〜4字）",
+  "promise": "下の約束（12字以内）",
+  "background": "季節の風景画像"
+ },
+ "size": [
+  1280,
+  720
+ ],
+ "styles": {
+  "white": {
+   "font": "serif",
+   "fill": [
+    "#ffffff",
+    "#fff0fa",
+    "#e8d4f5"
+   ],
+   "strokes": [
+    [
+     3,
+     "#ffffff"
+    ],
+    [
+     9,
+     "#3b1452"
+    ]
+   ],
+   "glow": {
+    "color": "#f6b8ff",
+    "radius": 14,
+    "strength": 0.9,
+    "spread": 6
+   },
+   "tracking": 4
+  },
+  "month": {
+   "font": "serif",
+   "fill": [
+    "#ffffff",
+    "#ffe3f6",
+    "#d9a6f0",
+    "#ffffff"
+   ],
+   "strokes": [
+    [
+     5,
+     "#ffffff"
+    ],
+    [
+     16,
+     "#4a1868"
+    ]
+   ],
+   "glow": {
+    "color": "#ff9ae8",
+    "radius": 30,
+    "strength": 1.3,
+    "spread": 12
+   }
+  }
+ },
+ "layers": [
+  {
+   "type": "background",
+   "brightness": 0.92
+  },
+  {
+   "type": "vignette",
+   "strength": 0.55
+  },
+  {
+   "type": "text",
+   "lines": "sub",
+   "style": "white",
+   "size": 62,
+   "x": 640,
+   "y": 22,
+   "max_width": 1180
+  },
+  {
+   "type": "text",
+   "lines": "main",
+   "style": "month",
+   "size": 290,
+   "x": 640,
+   "y": 120,
+   "max_width": 1000
+  },
+  {
+   "type": "text",
+   "lines": "promise",
+   "style": "white",
+   "size": 96,
+   "x": 640,
+   "y": 545,
+   "max_width": 1200,
+   "override": {
+    "strokes": [
+     [
+      14,
+      "#2b1838"
+     ]
+    ]
+   }
+  },
+  {
+   "type": "sparkles",
+   "box": [
+    300,
+    140,
+    980,
+    470
+   ],
+   "count": 10,
+   "size": [
+    10,
+    28
+   ],
+   "seed": 3
+  }
+ ]
+}
