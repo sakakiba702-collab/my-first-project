@@ -1,0 +1,17 @@
+{
+ "name": "① 月名かけ流し型",
+ "notes": "季節の風景＋上に小さな指示文＋中央に巨大な月名/日付＋下に約束の一文。実績: 平均13.6万再生（Serene Healing, Stone Healing Garden）",
+ "slots": {"sub": "上の指示文（15字以内）", "main": "中央の月名・日付（2〜4字）", "promise": "下の約束（12字以内）", "background": "季節の風景画像"},
+ "size": [1280, 720],
+ "styles": {
+  "white": {"font": "serif", "fill": "#ffffff", "strokes": [[9, "#2b1838"]], "shadow": {"offset": [4, 5], "blur": 6, "color": "#000000a0"}},
+  "month": {"font": "serif", "fill": ["#fff0fb", "#f39ae0", "#b04fd0"], "strokes": [[10, "#ffffff"], [20, "#4a1a63"]], "glow": {"color": "#ffffff", "radius": 22, "strength": 1.2, "spread": 8}}
+ },
+ "layers": [
+  {"type": "background", "brightness": 0.92},
+  {"type": "vignette", "strength": 0.55},
+  {"type": "text", "lines": "sub", "style": "white", "size": 62, "x": 640, "y": 22, "max_width": 1180},
+  {"type": "text", "lines": "main", "style": "month", "size": 290, "x": 640, "y": 120, "max_width": 1000},
+  {"type": "text", "lines": "promise", "style": "white", "size": 96, "x": 640, "y": 545, "max_width": 1200, "override": {"strokes": [[14, "#2b1838"]]}}
+ ]
+}

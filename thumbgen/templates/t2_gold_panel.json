@@ -1,0 +1,21 @@
+{
+ "name": "② 金パネル型",
+ "notes": "暗い背景に本文を巨大に薄く敷き、中央に縦長の金パネル。上に赤帯。実績: 平均14.5万再生（開運鑑定師 月乃）",
+ "slots": {"tag": "赤帯の一言（12字以内）", "main": "パネル本文（1行5字×3〜4行、強調は{red:…}）", "background": "暗めの背景（金のボケなど）"},
+ "size": [1280, 720],
+ "base_color": "#0a0603",
+ "styles": {
+  "tag": {"font": "sans", "fill": "#ffffff"},
+  "panel": {"font": "sans", "fill": "#1b1100", "strokes": [[3, "#fff3c4"]]},
+  "red": {"fill": "#c8000a", "strokes": [[3, "#fff3c4"]]}
+ },
+ "layers": [
+  {"type": "background", "brightness": 0.45, "blur": 3},
+  {"type": "ghost_text", "source": "main", "size": 250, "chars_per_line": 4, "x": -30, "y": -60, "color": "#ffd98a40", "blur": 2},
+  {"type": "vignette", "strength": 0.6},
+  {"type": "rect", "box": [400, 30, 880, 700], "fill": ["#fff4c2", "#f6cf5c", "#d79a22", "#f3c85a"], "border": [6, "#fff8dc"], "shadow": true},
+  {"type": "rect", "box": [424, 56, 856, 136], "fill": "#d2141b", "radius": 6},
+  {"type": "text", "lines": "tag", "style": "tag", "size": 44, "x": 640, "y": 64, "max_width": 400},
+  {"type": "text", "lines": "main", "style": "panel", "size": 92, "x": 640, "y": 158, "max_width": 440, "line_gap": 1.12}
+ ]
+}

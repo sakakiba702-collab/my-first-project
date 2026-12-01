@@ -1,0 +1,18 @@
+{
+ "name": "③ 期限警告型",
+ "notes": "黒地。上にピンクの期限、中央の写真に金グラデ文字、下に視聴を促す一文。参考: あまねhealing",
+ "slots": {"deadline": "期限（『○月○日まで』）", "main": "中央の約束（1行6字×2行）", "note": "下の一文（15字以内）", "background": "中央に入れる写真（雲海・光など）"},
+ "size": [1280, 720],
+ "base_color": "#000000",
+ "styles": {
+  "deadline": {"font": "serif", "fill": ["#ff8fe0", "#e21cb2"], "strokes": [[3, "#5b0040"]]},
+  "gold": {"font": "sans", "fill": ["#fffbe6", "#ffe35a", "#e59b00", "#fff0a0"], "strokes": [[12, "#5c2300"]], "glow": {"color": "#ffd000", "radius": 14, "strength": 1.5, "spread": 10}},
+  "note": {"font": "serif", "fill": "#ffffff", "strokes": [[6, "#000000"]]}
+ },
+ "layers": [
+  {"type": "text", "lines": "deadline", "style": "deadline", "size": 82, "x": 640, "y": 4, "max_width": 1220},
+  {"type": "image_slot", "box": [230, 125, 1050, 590], "brightness": 0.95},
+  {"type": "text", "lines": "main", "style": "gold", "size": 150, "x": 640, "y": 140, "max_width": 1000, "line_gap": 1.08},
+  {"type": "text", "lines": "note", "style": "note", "size": 64, "x": 640, "y": 610, "max_width": 1200}
+ ]
+}

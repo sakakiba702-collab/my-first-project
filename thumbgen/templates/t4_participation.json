@@ -1,0 +1,15 @@
+{
+ "name": "④ 参加型",
+ "notes": "暗い宇宙背景＋光の軌跡。白の明朝体3行、強調語だけ赤や金。参考: 琥珀ことの",
+ "slots": {"main": "3行の本文（強調は{red:…}{gold:…}）", "background": "暗い背景（光の軌跡、手、シンボル）"},
+ "size": [1280, 720],
+ "styles": {
+  "white": {"font": "serif", "fill": ["#ffffff", "#f2f2f2", "#c8c8c8"], "strokes": [[10, "#111111"]], "shadow": {"offset": [6, 8], "blur": 8, "color": "#000000c0"}},
+  "red": {"fill": "#e3141c", "strokes": [[7, "#ffffff"], [14, "#1a0000"]]},
+  "gold": {"fill": ["#fff6c8", "#f2c440", "#a86f08"], "strokes": [[10, "#140c00"]]}
+ },
+ "layers": [
+  {"type": "background", "brightness": 1.0},
+  {"type": "text", "lines": "main", "style": "white", "size": 132, "x": 60, "y": 70, "align": "left", "max_width": 1160, "line_gap": 1.18}
+ ]
+}
