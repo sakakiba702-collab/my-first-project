@@ -140,6 +140,29 @@ function glowDesc(g) {
     return d;
 }
 
+function bevelDesc(b) {
+    var d = new ActionDescriptor();
+    d.putBoolean(sTID("enabled"), true);
+    d.putBoolean(sTID("present"), true);
+    d.putBoolean(sTID("showInDialog"), true);
+    d.putEnumerated(cTID("hglM"), cTID("BlnM"), cTID("Scrn"));
+    d.putObject(cTID("hglC"), cTID("RGBC"), rgbDesc(b.highlight || "#ffffff"));
+    d.putUnitDouble(cTID("hglO"), cTID("#Prc"), Math.round((b.hi_op || 0.85) * 100));
+    d.putEnumerated(cTID("sdwM"), cTID("BlnM"), cTID("Mltp"));
+    d.putObject(cTID("sdwC"), cTID("RGBC"), rgbDesc(b.shadow || "#3a2000"));
+    d.putUnitDouble(cTID("sdwO"), cTID("#Prc"), Math.round((b.lo_op || 0.7) * 100));
+    d.putEnumerated(cTID("bvlT"), cTID("bvlT"), cTID("SfBL"));
+    d.putEnumerated(cTID("bvlS"), cTID("BESl"), cTID("InrB"));
+    d.putBoolean(cTID("uglg"), false);
+    d.putUnitDouble(cTID("lagl"), cTID("#Ang"), b.angle || 120);
+    d.putUnitDouble(cTID("Lald"), cTID("#Ang"), b.altitude || 35);
+    d.putUnitDouble(cTID("srgR"), cTID("#Prc"), 200);
+    d.putUnitDouble(cTID("blur"), cTID("#Pxl"), b.depth || 6);
+    d.putEnumerated(cTID("bvlD"), cTID("BESs"), cTID("In  "));
+    d.putUnitDouble(sTID("softness"), cTID("#Pxl"), b.soften || 2);
+    return d;
+}
+
 function applyFx(layer, st) {
     var fx = new ActionDescriptor(), any = false;
     fx.putUnitDouble(cTID("Scl "), cTID("#Prc"), 100);
@@ -153,6 +176,7 @@ function applyFx(layer, st) {
         fx.putList(sTID("frameFXMulti"), list); any = true;
     }
     if (isArray(st.fill)) { fx.putObject(cTID("GrFl"), cTID("GrFl"), gradientDesc(st.fill)); any = true; }
+    if (st.bevel) { fx.putObject(cTID("ebbl"), cTID("ebbl"), bevelDesc(st.bevel)); any = true; }
     if (st.shadow) { fx.putObject(cTID("DrSh"), cTID("DrSh"), shadowDesc(st.shadow)); any = true; }
     if (st.glow) { fx.putObject(cTID("OrGl"), cTID("OrGl"), glowDesc(st.glow)); any = true; }
     if (!any) return;

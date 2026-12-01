@@ -1,0 +1,158 @@
+{
+ "name": "① かけ流し型・金箔メタリック（質感版）",
+ "notes": "季節の風景＋上に小さな指示文＋中央に巨大な月名/日付＋下に約束の一文。実績: 平均13.6万再生（Serene Healing, Stone Healing Garden）",
+ "slots": {
+  "sub": "上の指示文（15字以内）",
+  "main": "中央の月名・日付（2〜4字）",
+  "promise": "下の約束（12字以内）",
+  "background": "季節の風景画像"
+ },
+ "size": [
+  1280,
+  720
+ ],
+ "styles": {
+  "white": {
+   "font": "serif",
+   "fill": [
+    "#fffaf0",
+    "#f3e3b8",
+    "#d7b46a"
+   ],
+   "strokes": [
+    [
+     3,
+     "#5a3a08"
+    ],
+    [
+     7,
+     [
+      "#fff2c0",
+      "#d8a840",
+      "#8a5a10"
+     ]
+    ],
+    [
+     10,
+     "#1c0f00"
+    ]
+   ],
+   "stroke_bevel": {
+    "depth": 2
+   },
+   "bevel": {
+    "depth": 3,
+    "soften": 1,
+    "hi_op": 0.6,
+    "lo_op": 0.35
+   },
+   "shadow": {
+    "offset": [
+     0,
+     5
+    ],
+    "blur": 7,
+    "color": "#000000c0"
+   }
+  },
+  "month": {
+   "font": "serif",
+   "fill": [
+    "#fff6d6",
+    "#f4cf6a",
+    "#b9832a",
+    "#f7dc8c",
+    "#8f5c12"
+   ],
+   "texture": "brushed",
+   "bevel": {
+    "depth": 9,
+    "soften": 2,
+    "altitude": 30,
+    "hi_op": 0.95,
+    "lo_op": 0.75,
+    "shadow": "#4a2800"
+   },
+   "strokes": [
+    [
+     4,
+     "#4a2c05"
+    ],
+    [
+     11,
+     [
+      "#fff4c8",
+      "#e2b14a",
+      "#8a5a10"
+     ]
+    ],
+    [
+     15,
+     "#160b00"
+    ]
+   ],
+   "stroke_bevel": {
+    "depth": 3
+   },
+   "shadow": {
+    "offset": [
+     0,
+     12
+    ],
+    "blur": 14,
+    "color": "#000000d0"
+   },
+   "glow": {
+    "color": "#ffcf6a50",
+    "radius": 34,
+    "strength": 1.0,
+    "spread": 6
+   }
+  }
+ },
+ "layers": [
+  {
+   "type": "background",
+   "brightness": 0.92
+  },
+  {
+   "type": "vignette",
+   "strength": 0.55
+  },
+  {
+   "type": "text",
+   "lines": "sub",
+   "style": "white",
+   "size": 62,
+   "x": 640,
+   "y": 22,
+   "max_width": 1180
+  },
+  {
+   "type": "text",
+   "lines": "main",
+   "style": "month",
+   "size": 290,
+   "x": 640,
+   "y": 120,
+   "max_width": 1000
+  },
+  {
+   "type": "text",
+   "lines": "promise",
+   "style": "white",
+   "size": 96,
+   "x": 640,
+   "y": 545,
+   "max_width": 1200,
+   "override": {
+    "strokes": [
+     [
+      14,
+      "#2b1838"
+     ]
+    ]
+   }
+  }
+ ]
+}

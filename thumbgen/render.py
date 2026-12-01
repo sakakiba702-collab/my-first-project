@@ -82,6 +82,41 @@ def text_mask(size, xy, s, fnt, stroke=0):
     return m
 
 
+def bevel_layer(mask, depth=6, soften=2, angle=120, altitude=35, hi="#ffffff", lo="#3a2000", hi_op=0.85, lo_op=0.7):
+    """マスク内に「ベベルとエンボス」相当の陰影を作る（光源は左上）。"""
+    import numpy as np
+    m = np.asarray(mask, dtype=np.float32) / 255.0
+    h = np.asarray(mask.filter(ImageFilter.GaussianBlur(depth)), dtype=np.float32) / 255.0
+    if soften:
+        h = np.asarray(Image.fromarray((h * 255).astype("uint8")).filter(ImageFilter.GaussianBlur(soften)), dtype=np.float32) / 255.0
+    gy, gx = np.gradient(h)
+    a = math.radians(angle)
+    lx, ly = math.cos(a), -math.sin(a)
+    k = 1.0 / math.tan(math.radians(altitude))
+    shade = -(gx * lx + gy * ly) * depth * 6 * k
+    hi_a = np.clip(shade, 0, 1) * m * hi_op
+    lo_a = np.clip(-shade, 0, 1) * m * lo_op
+    H_, W_ = m.shape
+    out = Image.new("RGBA", (W_, H_))
+    hc, lc = rgba(hi), rgba(lo)
+    hi_img = Image.new("RGBA", (W_, H_), hc[:3] + (0,)); hi_img.putalpha(Image.fromarray((hi_a * 255).astype("uint8")))
+    lo_img = Image.new("RGBA", (W_, H_), lc[:3] + (0,)); lo_img.putalpha(Image.fromarray((lo_a * 255).astype("uint8")))
+    out.alpha_composite(lo_img); out.alpha_composite(hi_img)
+    return out
+
+
+def brushed(layer, strength=0.12, seed=1):
+    """金属のヘアライン質感。横方向の細かな筋を明暗で入れる。"""
+    import numpy as np
+    rng = np.random.default_rng(seed)
+    w, h = layer.size
+    n = rng.random((h, 1)).repeat(w, 1) * 0.6 + rng.random((h, w)) * 0.4
+    n = np.asarray(Image.fromarray((n * 255).astype("uint8")).filter(ImageFilter.GaussianBlur((6, 0.6))), dtype=np.float32) / 255.0
+    arr = np.asarray(layer, dtype=np.float32)
+    arr[:, :, :3] *= (1 - strength) + strength * 2 * n[:, :, None]
+    return Image.fromarray(np.clip(arr, 0, 255).astype("uint8"))
+
+
 def draw_span(canvas, xy, s, fnt, st):
     W, H = canvas.size
     asc, desc = fnt.getmetrics()
@@ -110,12 +145,15 @@ def draw_span(canvas, xy, s, fnt, st):
         canvas.alpha_composite(Image.composite(paint(sh.get("color", "#000000b0"), W, H), Image.new("RGBA", (W, H)), m))
     for w, color in strokes:
         m = text_mask((W, H), xy, s, fnt, w)
+        stroke_bevel = st.get("stroke_bevel") if isinstance(color, list) else None
         layer = Image.new("RGBA", (W, H))
         if isinstance(color, list):
             layer.paste(vgradient(tw + 2 * w, bottom - top + 2 * w, color), (int(x) - w, top - w))
         else:
             layer.paste(Image.new("RGBA", (W, H), rgba(color)))
         canvas.alpha_composite(Image.composite(layer, Image.new("RGBA", (W, H)), m))
+        if stroke_bevel:
+            canvas.alpha_composite(bevel_layer(m, stroke_bevel.get("depth", 3), 1, 120, 40, "#ffffff", "#2a1500", 0.9, 0.6))
     m = text_mask((W, H), xy, s, fnt, 0)
     layer = Image.new("RGBA", (W, H))
     fill = st.get("fill", "#ffffff")
@@ -123,7 +161,13 @@ def draw_span(canvas, xy, s, fnt, st):
         layer.paste(vgradient(tw, bottom - top, fill), (int(x), top))
     else:
         layer.paste(Image.new("RGBA", (W, H), rgba(fill)))
+    if st.get("texture") == "brushed":
+        layer = brushed(layer)
     canvas.alpha_composite(Image.composite(layer, Image.new("RGBA", (W, H)), m))
+    if st.get("bevel"):
+        b = st["bevel"]
+        canvas.alpha_composite(bevel_layer(m, b.get("depth", 6), b.get("soften", 2), b.get("angle", 120), b.get("altitude", 35),
+                                           b.get("highlight", "#ffffff"), b.get("shadow", "#3a2000"), b.get("hi_op", 0.85), b.get("lo_op", 0.7)))
 
 
 def layout_line(spans, base, styles):
