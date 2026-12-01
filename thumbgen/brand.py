@@ -85,7 +85,7 @@ def banner(out, bg_path, TX=1280, bell_patch=None):
     ImageDraw.Draw(shade).rectangle((0, 500, W, 940), fill=(0, 0, 0, 90))
     c.alpha_composite(shade.filter(ImageFilter.GaussianBlur(60)))
     # すべての端末で見える範囲は中央 1546x423（x 507-2053, y 508-931）
-    draw_text_layer(c, {"lines": ["金鈴"], "style": "gold", "size": 210, "x": TX, "y": 458, "max_width": 1400}, STYLES, {})
+    draw_text_layer(c, {"lines": ["金鈴"], "style": "gold", "size": 180, "x": TX, "y": 488, "max_width": 1400}, STYLES, {})
     draw_text_layer(c, {"lines": ["― 開運ヒーリング ―"], "style": "gold_small", "size": 62, "x": TX, "y": 752, "max_width": 1400}, STYLES, {})
     draw_text_layer(c, {"lines": ["聴くだけで、幸せが巡る音を。"], "style": "white", "size": 50, "x": TX, "y": 842, "max_width": 1400}, STYLES, {})
     c.convert("RGB").save(os.path.join(out, "banner_2560x1440.jpg"), quality=92)
