@@ -71,7 +71,7 @@ def icon(out):
     prev.convert("RGB").save(os.path.join(out, "icon_preview.png"))
 
 
-def banner(out, bg_path):
+def banner(out, bg_path, TX=1280):
     W, H = 2560, 1440
     c = Image.new("RGBA", (W, H), (0, 0, 0, 255))
     if bg_path:
@@ -80,9 +80,9 @@ def banner(out, bg_path):
     ImageDraw.Draw(shade).rectangle((0, 500, W, 940), fill=(0, 0, 0, 90))
     c.alpha_composite(shade.filter(ImageFilter.GaussianBlur(60)))
     # すべての端末で見える範囲は中央 1546x423（x 507-2053, y 508-931）
-    draw_text_layer(c, {"lines": ["金鈴"], "style": "gold", "size": 190, "x": W // 2, "y": 528, "max_width": 1400}, STYLES, {})
-    draw_text_layer(c, {"lines": ["― 開運ヒーリング ―"], "style": "gold_small", "size": 60, "x": W // 2, "y": 770, "max_width": 1400}, STYLES, {})
-    draw_text_layer(c, {"lines": ["聴くだけで、幸せが巡る音を。"], "style": "white", "size": 46, "x": W // 2, "y": 858, "max_width": 1400}, STYLES, {})
+    draw_text_layer(c, {"lines": ["金鈴"], "style": "gold", "size": 190, "x": TX, "y": 528, "max_width": 1400}, STYLES, {})
+    draw_text_layer(c, {"lines": ["― 開運ヒーリング ―"], "style": "gold_small", "size": 60, "x": TX, "y": 770, "max_width": 1400}, STYLES, {})
+    draw_text_layer(c, {"lines": ["聴くだけで、幸せが巡る音を。"], "style": "white", "size": 46, "x": TX, "y": 858, "max_width": 1400}, STYLES, {})
     c.convert("RGB").save(os.path.join(out, "banner_2560x1440.jpg"), quality=92)
     # 端末ごとの表示範囲を重ねた確認用
     chk = c.copy()
@@ -96,10 +96,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--bg", default=None)
     ap.add_argument("-o", "--out", default="brand")
+    ap.add_argument("--text-x", type=int, default=1280, help="文字の中心のx座標（鈴を避けるため左に寄せる）")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
-    icon(a.out)
-    banner(a.out, a.bg)
+    if not os.path.exists(os.path.join(a.out, "icon_800.png")):
+        icon(a.out)
+    banner(a.out, a.bg, a.text_x)
     print("ok")
 
 
