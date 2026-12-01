@@ -71,11 +71,16 @@ def icon(out):
     prev.convert("RGB").save(os.path.join(out, "icon_preview.png"))
 
 
-def banner(out, bg_path, TX=1280):
+def banner(out, bg_path, TX=1280, bell_patch=None):
     W, H = 2560, 1440
     c = Image.new("RGBA", (W, H), (0, 0, 0, 255))
     if bg_path:
         c.alpha_composite(cover(Image.open(bg_path).convert("RGBA"), W, H))
+    if bell_patch:  # 鈴をスマホの表示範囲（x 507-2053, y 508-931）の右側に収める
+        p = Image.open(bell_patch).convert("RGBA")
+        h = 440
+        p = p.resize((int(p.width * h / p.height), h), Image.LANCZOS)
+        c.alpha_composite(p, (2040 - p.width, 500))
     shade = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     ImageDraw.Draw(shade).rectangle((0, 500, W, 940), fill=(0, 0, 0, 90))
     c.alpha_composite(shade.filter(ImageFilter.GaussianBlur(60)))
@@ -96,12 +101,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--bg", default=None)
     ap.add_argument("-o", "--out", default="brand")
+    ap.add_argument("--bell", default=None, help="鈴の切り抜き画像（表示範囲の右側に配置）")
     ap.add_argument("--text-x", type=int, default=1280, help="文字の中心のx座標（鈴を避けるため左に寄せる）")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     if not os.path.exists(os.path.join(a.out, "icon_800.png")):
         icon(a.out)
-    banner(a.out, a.bg, a.text_x)
+    banner(a.out, a.bg, a.text_x, a.bell)
     print("ok")
 
 
